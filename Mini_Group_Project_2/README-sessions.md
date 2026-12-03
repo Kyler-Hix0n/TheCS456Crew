@@ -23,6 +23,17 @@ Pre-seeded test accounts (created on first start):
 | user2 | user2-Pass!23 | user |
 | admin | admin-Pass!23 | admin |
 
+## QAS #1: Unauthorized Access to Protected Resources
+
+| QAS Component | Description |
+| --- | --- |
+| Source | An unauthenticated visitor or an authenticated standard user trying to view or modify another user's private data, or trying to run an admin only operation. |
+| Stimulus | The actor sends an HTTP request directly to a protected resource owned by another user or to an administrative endpoint. |
+| Environment | Normal operation. The application is running with active user and administrator accounts stored in SQLite. |
+| Artifact | The authentication and authorization layer. |
+| Response | Before running the operation, the system checks the requester's session-bound identity and verifies their role against the database. Unauthenticated requests are denied and redirected to the login page, while authenticated requests that fail ownership or role checks are blocked without exposing or changing the target resource. |
+| Response Measure | 100% of unauthenticated requests to protected routes redirect to (or return HTTP 401/403). 100% of cross-user access or privilege escalation attempts return HTTP 403 or 404, with 0 unauthorized reads or state changes. |
+
 ## QAS #2: Replay of an invalid session identifier
 
 | QAS Component | Description |
