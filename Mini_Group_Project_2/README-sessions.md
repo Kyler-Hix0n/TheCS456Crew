@@ -32,7 +32,7 @@ Pre-seeded test accounts (created on first start):
 | Environment | Normal operation. The application is running with active user and administrator accounts stored in SQLite. |
 | Artifact | The authentication and authorization layer. |
 | Response | Before running the operation, the system checks the requester's session-bound identity and verifies their role against the database. Unauthenticated requests are denied and redirected to the login page, while authenticated requests that fail ownership or role checks are blocked without exposing or changing the target resource. |
-| Response Measure | 100% of unauthenticated requests to protected routes redirect to (or return HTTP 401/403). 100% of cross-user access or privilege escalation attempts return HTTP 403 or 404, with 0 unauthorized reads or state changes. |
+| Response Measure | 100% of unauthenticated requests to protected routes redirect to `/login`  (or return HTTP 401/403). 100% of cross-user access or privilege escalation attempts return HTTP 403 or 404, with 0 unauthorized reads or state changes. |
 
 ## QAS #2: Replay of an invalid session identifier
 
