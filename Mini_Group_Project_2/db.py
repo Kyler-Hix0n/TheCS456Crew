@@ -4,6 +4,7 @@ The database file lives in Flask's instance folder and is addressed with
 pathlib, so the same code runs on Windows, macOS, and Linux.
 """
 import sqlite3
+import time
 
 from flask import current_app, g
 from werkzeug.security import generate_password_hash
@@ -32,13 +33,34 @@ CREATE TABLE IF NOT EXISTS sessions (
     last_seen_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
-"""
 
+-- User-owned resources for the protected operations. owner_id is always
+-- taken from the server-side session, never from client input.
+CREATE TABLE IF NOT EXISTS records (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    owner_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title      TEXT NOT NULL,
+    body       TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_records_owner ON records(owner_id);
+
+"""
 # Pre-seeded test accounts required by the assignment (README must list them).
 SEED_USERS = [
     ("user1", "user1-Pass!23", "user"),
     ("user2", "user2-Pass!23", "user"),
     ("admin", "admin-Pass!23", "admin"),
+]
+
+# Pre-seeded records so testers/auditors have cross-user targets.
+# Format: (owner username, title, body).
+SEED_RECORDS = [
+    ("user1", "user1 private note", "Only user1 should ever see this."),
+    ("user1", "user1 grocery list", "Eggs, milk, coffee. Private to user1."),
+    ("user2", "user2 private note", "Only user2 should ever see this."),
+    ("user2", "user2 bank PIN hint", "Fake secret: belongs to user2 only."),
 ]
 
 
@@ -71,7 +93,33 @@ def init_db():
                 "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
                 (username, generate_password_hash(password, method=PASSWORD_METHOD), role),
             )
+    _seed_records(db)
     db.commit()
+
+
+def _seed_records(db):
+    """Insert SEED_RECORDS if the records table is empty.
+
+    - If SELECT COUNT(*) FROM records > 0: return (don't re-seed on restart).
+    - For each (username, title, body): look up the user's id by username,
+      INSERT INTO records (owner_id, title, body, created_at, updated_at)
+      using int(time.time()) for both timestamps.
+    - Caller (init_db) commits.
+    """
+    if db.execute("SELECT COUNT(*) FROM records").fetchone()[0] > 0:
+        return
+    now = int(time.time())
+    for username, title, body in SEED_RECORDS:
+        owner = db.execute(
+            "SELECT id FROM users WHERE username = ?", (username,)
+        ).fetchone()
+        if owner is None:
+            continue
+        db.execute(
+            "INSERT INTO records (owner_id, title, body, created_at, updated_at)"
+            " VALUES (?, ?, ?, ?, ?)",
+            (owner["id"], title, body, now, now),
+        )
 
 
 def init_app(app):

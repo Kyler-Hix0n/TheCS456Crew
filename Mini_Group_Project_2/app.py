@@ -11,6 +11,7 @@ from flask import Flask, abort, g, redirect, render_template_string, request, ur
 
 import auth
 import db
+import records
 import sessions
 
 HOME_PAGE = """
@@ -22,6 +23,8 @@ HOME_PAGE = """
   <p>Signed in as <b>{{ g.user['username'] }}</b> (role: {{ g.user['role'] }}).</p>
   <p><a href="{{ url_for('me') }}">My session</a>
   {% if g.user['role'] == 'admin' %}| <a href="{{ url_for('admin_sessions') }}">Admin: active sessions</a>{% endif %}</p>
+  <p><a href="{{ url_for('records.list_records') }}">My records</a>
+  {% if g.user['role'] == 'admin' %}| <a href="{{ url_for('records.admin_list_records') }}">Admin: all records</a>{% endif %}</p>
   <form method="post" action="{{ url_for('auth.logout') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit">Log out</button>
@@ -82,6 +85,7 @@ def create_app(test_config=None):
     db.init_app(app)
     sessions.init_app(app)
     app.register_blueprint(auth.bp)
+    app.register_blueprint(records.bp)  # user-owned records + admin ops
 
     @app.get("/")
     def index():

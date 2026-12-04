@@ -1,0 +1,78 @@
+CS456 - Mini Group Project 2, Part 1 (Blue Team) - Task List (NOT FINAL JUST A DRAFT)
+=============================================================
+
+
+-------------------------------------------------------------
+KYLE - Requirements & PDF Specifications Document
+-------------------------------------------------------------
+[ ] Write QAS #1 as a full 6-part table
+    (Source, Stimulus, Environment, Artifact, Response, Response Measure)
+[ ] If 4 requirements can't be made from 2 QAS tables, create additional QAS(s)
+[ ] Translate the QASs into 4-8 numbered, atomic, testable, measurable, and
+    unambiguous security requirements covering authentication, session
+    lifecycle, and access control
+[ ] Compile the brief note explaining where/how each requirement is enforced
+    in the architecture (using notes from Courtney and Kyler)
+[ ] Assemble the single PDF specifications document:
+      - Team name
+      - Names of all teammates (first and last)
+      - QAS (2+)
+      - Requirements (4-8, numbered, with enforcement notes)
+      - GitHub link to the public repository
+[ ] Submit the PDF via Canvas (only one person submits)
+
+
+-------------------------------------------------------------
+COURTNEY - Server-Side Session Management
+-------------------------------------------------------------
+[ ] Write QAS #2 as a full 6-part table
+    (Source, Stimulus, Environment, Artifact, Response, Response Measure)
+[ ] Issue high-entropy session identifiers upon session creation
+[ ] Maintain server-side session state (e.g., database or in-memory store)
+[ ] Validate session tokens on subsequent requests
+[ ] Support the unauthenticated (anonymous) visitor role/state
+[ ] Write where/how enforced notes for the session-related requirements
+
+-------------------------------------------------------------
+KYLER - Authorization & Protected Operations
+-------------------------------------------------------------
+[ ] Support the authenticated standard user role, authorized to
+    access/modify only their own resources
+[ ] Support the authenticated administrator role, authorized to conduct
+    protected operations
+[ ] Implement protected operation #1 (e.g., viewing private profile/records)
+    enforced via session-linked authorization
+[ ] Implement protected operation #2 (e.g., updating/deleting a resource)
+    enforced via session-linked authorization
+[ ] Verify every requirement is implemented in the codebase
+[ ] Write where/how enforced notes for the access control requirements
+
+
+-------------------------------------------------------------
+JOHN - Setup, Portability, README & Repository
+-------------------------------------------------------------
+[ ] Provide a one-command or clearly scripted local setup
+    (e.g., docker-compose up or setup.sh + README.md)
+[ ] Provide pre-seeded credentials for test accounts: user1, user2, and admin
+[ ] Ensure cross-platform portability (Windows, macOS including Apple
+    Silicon/ARM, Linux):
+      - No OS-specific paths
+      - No platform-locked binaries
+      - No undocumented local database services
+      (e.g., Docker with multi-arch images, a Python venv + requirements.txt
+      with SQLite, or Node.js)
+[ ] README.md clearly lists the exact local URL/port (e.g.,
+    http://localhost:8000) and pre-seeded test credentials (user1, user2,
+    and admin)
+[ ] Make sure the repository is public and contains the runnable source code,
+    README.md, and the PDF specifications document
+[ ] Create the discussion post (only one person posts):
+      - Title: team name
+      - Contents: link to the team's public GitHub repository
+
+
+-------------------------------------------------------------
+TEAM - Final Checks
+-------------------------------------------------------------
+[ ] Code runs based on the README documentation
+[ ] Do a final second check that all topics/points are covered or met

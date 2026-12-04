@@ -82,6 +82,24 @@ After completing the initial setup, stop the application and run the following c
 
 During initial Windows testing, all 20 automated security tests passed.
 
+## Live Attack Simulation
+
+With the application running (`setup.py`), open a second terminal in this folder and run:
+
+### Windows
+
+```powershell
+.\.venv\Scripts\python.exe attack_sim.py
+```
+
+### macOS and Linux
+
+```bash
+.venv/bin/python attack_sim.py
+```
+
+The script logs in as user1, user2, and admin over HTTP and attempts anonymous access, cross-user record access (IDOR), privilege escalation to admin routes, forged `owner_id`, requests without a CSRF token, stored XSS, and replay of a logged-out session cookie. It prints PASS/FAIL for each check and a final total.
+
 ## Platform Compatibility
 
 | Operating System | Status |
@@ -100,10 +118,13 @@ The Windows installation was successfully tested using Python 3.14.5.
 | auth.py | User authentication and logout |
 | db.py | SQLite database initialization and account seeding |
 | sessions.py | Server-side session management |
+| records.py | User-owned records, protected operations, and admin moderation |
 | setup.py | Cross-platform automated installation and startup |
+| attack_sim.py | Live attack simulation against the running application |
 | requirements.txt | Python dependencies |
 | tests/ | Automated security tests |
 | README-sessions.md | Session management and security documentation |
+| README-access-control.md | Roles, access-control requirements (A1-A5), and enforcement notes |
 | .gitignore | Excludes generated files from version control |
 
 ## Database
