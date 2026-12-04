@@ -272,6 +272,9 @@ Existing accounts and records are preserved during normal application restarts. 
 
 For detailed information regarding Quality Attribute Scenarios, security requirements, implementation details, and known limitations, see:
 
+- [Project Specifications PDF](MP2.1-LlamaMario.pdf) – Official team
+  specifications, Quality Attribute Scenarios, security requirements,
+  and enforcement details.
 - [README-sessions.md](README-sessions.md) – Server-side session management and session security.
 - [README-access-control.md](README-access-control.md) – Resource ownership, role-based access control, and protected operations.
 
